@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal for Honorary Consul of Sri Lanka in Tanzania — Aabidh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Sri Lanka: lion gold, deep maroon, saffron */
+  /* Tanzania: grass green, amber gold, night blue, ivory */
+  --sl-maroon: #8B1A2B;
+  --sl-gold: #D4A017;
+  --sl-saffron: #E8890C;
+  --tz-green: #1A6B3C;
+  --tz-sky: #1B4F8C;
+  --tz-amber: #C8841A;
+  --cream: #FAF6EF;
+  --warm-white: #FFFDF8;
+  --light-gold: #F5E9C8;
+  --mid-gold: #E8D49A;
+  --charcoal: #2A2520;
+  --mid-grey: #5A5248;
+  --light-grey: #9A9088;
+  --border: #E2D5BE;
+  --accent-blend: #7D4E1A; /* bridge between both flags */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HEADER BAND ── */
+.flag-band {
+  height: 5px;
+  background: linear-gradient(to right,
+    var(--sl-maroon) 0%, var(--sl-maroon) 20%,
+    var(--sl-gold) 20%, var(--sl-gold) 40%,
+    var(--tz-green) 40%, var(--tz-green) 60%,
+    var(--tz-amber) 60%, var(--tz-amber) 80%,
+    var(--tz-sky) 80%, var(--tz-sky) 100%);
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 2px 12px rgba(42,37,32,0.06);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sl-maroon);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.nav-flags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.5rem;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--mid-grey);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--sl-maroon); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--cream) 0%, #F2E8D5 50%, #EAE0CD 100%);
+  padding: 80px 5% 70px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -80px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: -60px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,107,60,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sl-maroon);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--sl-maroon);
+}
+.hero-sub {
+  font-size: 0.9rem;
+  color: var(--mid-grey);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.hero-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, var(--sl-maroon), var(--tz-amber));
+  margin: 0 auto 32px;
+}
+.hero-lead {
+  font-size: 1.08rem;
+  color: var(--mid-grey);
+  max-width: 640px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+.hero-cta {
+  display: inline-flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-primary {
+  background: var(--sl-maroon);
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+  border: none; cursor: pointer;
+}
+.btn-primary:hover { background: #6D1421; transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent;
+  color: var(--tz-green);
+  text-decoration: none;
+  padding: 13px 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1.5px solid var(--tz-green);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-secondary:hover { background: var(--tz-green); color: #fff; }
+
+/* ── SECTION BASE ── */
+section { padding: 72px 5%; }
+.section-inner { max-width: 1060px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sl-maroon);
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.section-intro {
+  font-size: 1rem;
+  color: var(--mid-grey);
+  max-width: 680px;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+.rule {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(to right, var(--sl-maroon), var(--tz-amber));
+  margin-bottom: 40px;
+}
+
+/* ── CANDIDATE PROFILE ── */
+.profile-section { background: var(--warm-white); }
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.profile-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px;
+}
+.profile-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.profile-title {
+  font-size: 0.78rem;
+  color: var(--sl-maroon);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.profile-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+.profile-row-label {
+  font-weight: 600;
+  color: var(--charcoal);
+  min-width: 90px;
+  font-size: 0.8rem;
+}
+.profile-row-val { color: var(--mid-grey); }
+.lang-tag {
+  display: inline-block;
+  background: var(--light-gold);
+  color: var(--accent-blend);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin: 3px 3px 0 0;
+  letter-spacing: 0.05em;
+}
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.stat-item {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--sl-maroon);
+  border-radius: 4px;
+  padding: 20px 24px;
+}
+.stat-item.green { border-left-color: var(--tz-green); }
+.stat-item.amber { border-left-color: var(--tz-amber); }
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--mid-grey);
+  margin-top: 4px;
+}
+
+/* ── EXPERIENCE ── */
+.experience-section { background: var(--cream); }
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.exp-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.exp-card:hover { box-shadow: 0 8px 24px rgba(42,37,32,0.08); transform: translateY(-2px); }
+.exp-icon {
+  width: 40px; height: 40px;
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+.exp-icon.maroon { background: rgba(139,26,43,0.1); }
+.exp-icon.green { background: rgba(26,107,60,0.1); }
+.exp-icon.amber { background: rgba(200,132,26,0.1); }
+.exp-icon.blue { background: rgba(27,79,140,0.1); }
+.exp-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+}
+.exp-card p { font-size: 0.88rem; color: var(--mid-grey); line-height: 1.7; }
+
+/* ── NETWORKS ── */
+.networks-section { background: var(--warm-white); }
+.networks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.network-block {
+  border-radius: 4px;
+  padding: 28px;
+  border: 1px solid var(--border);
+}
+.network-block.gov { background: linear-gradient(135deg, #F9F1E6, #F0E6D3); }
+.network-block.biz { background: linear-gradient(135deg, #EFF5F0, #E2EEE5); }
+.network-block.dip { background: linear-gradient(135deg, #EEF2F9, #E1E9F5); }
+.network-block h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.network-block.gov h4 { color: var(--sl-maroon); }
+.network-block.biz h4 { color: var(--tz-green); }
+.network-block.dip h4 { color: var(--tz-sky); }
+.network-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.network-list li {
+  font-size: 0.85rem;
+  color: var(--mid-grey);
+  padding-left: 14px;
+  position: relative;
+}
+.network-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--light-grey);
+}
+
+/* ── STRATEGIC VISION ── */
+.vision-section { background: var(--cream); }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 48px;
+}
+.pillar-card {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 22px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.pillar-card:hover, .pillar-card.active {
+  border-color: var(--sl-maroon);
+  box-shadow: 0 4px 16px rgba(139,26,43,0.12);
+}
+.pillar-card.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px; left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--sl-maroon);
+}
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.pillar-card.active .pillar-num { color: var(--sl-maroon); }
+.pillar-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  letter-spacing: 0.03em;
+}
+
+.pillar-detail {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--sl-maroon);
+  border-radius: 4px;
+  padding: 32px;
+  display: none;
+}
+.pillar-detail.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.pillar-detail h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+.pillar-detail-obj {
+  font-size: 0.85rem;
+  color: var(--sl-maroon);
+  font-weight: 600;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+.pillar-detail p { font-size: 0.9rem; color: var(--mid-grey); margin-bottom: 16px; line-height: 1.75; }
+.pillar-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pillar-tag {
+  background: var(--light-gold);
+  color: var(--accent-blend);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+/* ── TIMELINE ── */
+.timeline-section { background: var(--warm-white); }
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+.timeline-col {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+}
+.timeline-col.yr0 { border-top: 3px solid var(--sl-maroon); }
+.timeline-col.yr1 { border-top: 3px solid var(--tz-green); }
+.timeline-col.yr2 { border-top: 3px solid var(--tz-amber); }
+.timeline-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.timeline-col.yr0 .timeline-year { color: var(--sl-maroon); }
+.timeline-col.yr1 .timeline-year { color: var(--tz-green); }
+.timeline-col.yr2 .timeline-year { color: var(--tz-amber); }
+.timeline-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light-grey);
+  margin-bottom: 20px;
+}
+.milestone {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.milestone-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sl-maroon);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.timeline-col.yr1 .milestone-dot { background: var(--tz-green); }
+.timeline-col.yr2 .milestone-dot { background: var(--tz-amber); }
+.milestone-text { font-size: 0.85rem; color: var(--mid-grey); line-height: 1.6; }
+
+/* ── ENDORSEMENT ── */
+.endorsement-section { background: var(--cream); }
+.endorsement-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+}
+.endorsement-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+}
+.endorsement-info p { font-size: 0.9rem; color: var(--mid-grey); line-height: 1.8; margin-bottom: 16px; }
+.endorsement-note {
+  background: var(--light-gold);
+  border-left: 3px solid var(--sl-gold);
+  padding: 16px 18px;
+  border-radius: 0 4px 4px 0;
+  font-size: 0.83rem;
+  color: var(--accent-blend);
+  line-height: 1.7;
+  margin-top: 24px;
+}
+
+/* FORM */
+.endorse-form {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 36px;
+}
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+}
+.form-subtitle {
+  font-size: 0.8rem;
+  color: var(--light-grey);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.form-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid-grey);
+}
+.form-field input,
+.form-field textarea,
+.form-field select {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 11px 14px;
+  transition: border-color 0.2s;
+  outline: none;
+  width: 100%;
+}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  border-color: var(--sl-maroon);
+  box-shadow: 0 0 0 3px rgba(139,26,43,0.07);
+}
+.form-field textarea { min-height: 100px; resize: vertical; }
+.form-field select { cursor: pointer; }
+
+.signature-area {
+  border: 1.5px dashed var(--border);
+  border-radius: 3px;
+  background: var(--cream);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.sig-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mid-grey);
+  margin-bottom: 10px;
+}
+#sigCanvas {
+  width: 100%;
+  height: 100px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: #fff;
+  cursor: crosshair;
+  display: block;
+}
+.sig-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.sig-btn {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--warm-white);
+  color: var(--mid-grey);
+  transition: all 0.2s;
+}
+.sig-btn:hover { border-color: var(--sl-maroon); color: var(--sl-maroon); }
+
+.form-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  font-size: 0.82rem;
+  color: var(--mid-grey);
+}
+.form-consent input { margin-top: 3px; cursor: pointer; accent-color: var(--sl-maroon); }
+
+.submit-btn {
+  width: 100%;
+  background: var(--sl-maroon);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.submit-btn:hover { background: #6D1421; transform: translateY(-1px); }
+
+.success-msg {
+  display: none;
+  text-align: center;
+  padding: 32px;
+}
+.success-msg .check { font-size: 2.5rem; margin-bottom: 12px; }
+.success-msg h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--tz-green);
+  margin-bottom: 8px;
+}
+.success-msg p { font-size: 0.88rem; color: var(--mid-grey); }
+
+/* ── ENDORSEMENTS RECEIVED ── */
+.received-section { background: var(--warm-white); }
+.endorsements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.endorse-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px;
+  position: relative;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  color: var(--border);
+  line-height: 0.8;
+  margin-bottom: 12px;
+}
+.endorse-text {
+  font-size: 0.88rem;
+  color: var(--mid-grey);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.endorse-author {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.endorse-role {
+  font-size: 0.76rem;
+  color: var(--light-grey);
+  margin-top: 2px;
+}
+
+/* ── DOWNLOAD ── */
+.download-section {
+  background: linear-gradient(135deg, var(--sl-maroon) 0%, #6D1421 50%, #4A0D17 100%);
+  padding: 60px 5%;
+  text-align: center;
+  color: #fff;
+}
+.download-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.download-section p {
+  font-size: 0.92rem;
+  opacity: 0.8;
+  max-width: 500px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+}
+.download-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-white {
+  background: #fff;
+  color: var(--sl-maroon);
+  text-decoration: none;
+  padding: 13px 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: opacity 0.2s;
+  border: none; cursor: pointer;
+}
+.btn-white:hover { opacity: 0.9; }
+.btn-outline-white {
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  padding: 13px 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.btn-outline-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.6);
+  padding: 32px 5%;
+  text-align: center;
+  font-size: 0.8rem;
+}
+footer strong { color: rgba(255,255,255,0.9); }
+.footer-flags { font-size: 1.4rem; margin-bottom: 8px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .profile-grid,
+  .exp-grid,
+  .networks-grid,
+  .pillars-grid,
+  .timeline,
+  .endorsement-layout,
+  .endorsements-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row { grid-template-columns: 1fr; }
+  nav .nav-links { display: none; }
+}
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(42,37,32,0.7);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--warm-white);
+  border-radius: 4px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px; right: 20px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--light-grey);
+  background: none; border: none;
+}
+.modal-close:hover { color: var(--charcoal); }
+.letterhead {
+  border-top: 4px solid;
+  border-image: linear-gradient(to right, var(--sl-maroon), var(--tz-amber), var(--tz-green)) 1;
+  padding-top: 20px;
+  margin-bottom: 24px;
+}
+.letterhead-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--light-grey);
+  margin-bottom: 4px;
+}
+.letterhead-body {
+  font-size: 0.88rem;
+  color: var(--mid-grey);
+  line-height: 1.8;
+}
+.letterhead-body strong { color: var(--charcoal); }
+.print-btn {
+  margin-top: 20px;
+  background: var(--sl-maroon);
+  color: #fff;
+  border: none;
+  padding: 11px 28px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="flag-band"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Honorary Consul Proposal</a>
+  <div class="nav-flags">🇱🇰 🤝 🇹🇿</div>
+  <ul class="nav-links">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#timeline">Roadmap</a></li>
+    <li><a href="#endorse">Endorse</a></li>
+    <li><a href="#download">Documents</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span>Official Nomination</span>
+    </div>
+    <h1>Proposal for the Appointment of<br><em>Mr. Aabidh</em></h1>
+    <p class="hero-sub">Honorary Consul · Democratic Socialist Republic of Sri Lanka · United Republic of Tanzania</p>
+    <div class="hero-divider"></div>
+    <p class="hero-lead">
+      A credentials-based proposal demonstrating why Mr. Aabidh is uniquely positioned to represent Sri Lankan interests, advance bilateral trade, and serve Sri Lankan nationals across Tanzania.
+    </p>
+    <div class="hero-cta">
+      <a href="#profile" class="btn-primary">View Full Proposal</a>
+      <a href="#endorse" class="btn-secondary">Submit Endorsement</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile-section" id="profile">
+  <div class="section-inner">
+    <div class="section-label">Candidate Profile</div>
+    <h2 class="section-title">A Rare Convergence of Credentials</h2>
+    <div class="rule"></div>
+    <div class="profile-grid">
+      <div class="profile-card">
+        <h3>Mr. Aabidh</h3>
+        <div class="profile-title">Nominee · Honorary Consul of Sri Lanka in Tanzania</div>
+        <div class="profile-row">
+          <span class="profile-row-label">Nationality</span>
+          <span class="profile-row-val">Sri Lankan</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-row-label">Residence</span>
+          <span class="profile-row-val">Dar es Salaam, Tanzania</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-row-label">Education</span>
+          <span class="profile-row-val">Degree in progress — graduation expected within months</span>
+        </div>
+        <div class="profile-row">
+          <span class="profile-row-label">Languages</span>
+          <span class="profile-row-val">
+            <span class="lang-tag">Swahili — Native</span>
+            <span class="lang-tag">English — Fluent</span>
+            <span class="lang-tag">Tamil</span>
+            <span class="lang-tag">Sinhala</span>
+          </span>
+        </div>
+        <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border); font-size:0.85rem; color:var(--mid-grey); line-height:1.75;">
+          Mr. Aabidh has spent the majority of his life in Tanzania, developing deep institutional knowledge, government relationships, and a unique cultural position spanning both Sri Lankan heritage and Tanzanian society. His family has operated in Tanzania for nearly two decades, providing an unparalleled foundation for consular responsibilities.
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stat-item">
+          <div class="stat-number">2,000+</div>
+          <div class="stat-label">Sri Lankan business visas facilitated for entrepreneurs and traders to Tanzania</div>
+        </div>
+        <div class="stat-item green">
+          <div class="stat-number">7 Years</div>
+          <div class="stat-label">Personal oversight of visa operations and stakeholder coordination with Tanzanian authorities</div>
+        </div>
+        <div class="stat-item amber">
+          <div class="stat-number">~20 Years</div>
+          <div class="stat-label">Family presence and service to Sri Lankan interests across Tanzania</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience-section" id="experience">
+  <div class="section-inner">
+    <div class="section-label">Professional Credentials</div>
+    <h2 class="section-title">Demonstrated Capacity for Consular Responsibilities</h2>
+    <div class="rule"></div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon maroon">🏛️</div>
+        <h4>Government Engagement</h4>
+        <p>Established working relationships with Tanzanian immigration authorities, trade and investment agencies, and senior government officials through years of visa facilitation operations.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon green">💼</div>
+        <h4>Investment Facilitation</h4>
+        <p>Currently coordinating a multi-million-dollar water infrastructure project in collaboration with Emirati investors, managing regulatory approvals and multi-stakeholder communications.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon amber">🤝</div>
+        <h4>Cross-Border Negotiations</h4>
+        <p>Extensive exposure to international business negotiations spanning UAE, Tanzania, and Sri Lanka — spanning investment approvals, partnership structuring, and regulatory compliance.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon blue">💎</div>
+        <h4>Gemstone & Minerals</h4>
+        <p>Office presence within Tanzania's premier government-designated mineral trading complex — the country's central hub — providing direct access to gem traders, exporters, and mining stakeholders.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon maroon">🌍</div>
+        <h4>Community Service</h4>
+        <p>Continuous support extended to Sri Lankan investors, traders, students, and visitors requiring immigration, business, and administrative guidance within Tanzania.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon green">📍</div>
+        <h4>Strategic Location</h4>
+        <p>Family residence and office situated in Dar es Salaam's Central Business District, enabling rapid support to Sri Lankan citizens and direct accessibility to government institutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORKS -->
+<section class="networks-section" id="networks">
+  <div class="section-inner">
+    <div class="section-label">Strategic Networks</div>
+    <h2 class="section-title">Institutional Relationships Across Sectors</h2>
+    <div class="rule"></div>
+    <div class="networks-grid">
+      <div class="network-block gov">
+        <h4>🏛 Government Sector</h4>
+        <ul class="network-list">
+          <li>Immigration Authorities</li>
+          <li>Trade & Investment Agencies</li>
+          <li>Senior Government Officials</li>
+          <li>Regulatory Institutions</li>
+          <li>Public-Private Partnership Bodies</li>
+        </ul>
+      </div>
+      <div class="network-block biz">
+        <h4>🌿 Business Community</h4>
+        <ul class="network-list">
+          <li>Tanzanian Entrepreneurs</li>
+          <li>International Investors</li>
+          <li>Trade Associations</li>
+          <li>Mineral & Gemstone Industry</li>
+          <li>Emirati Business Networks</li>
+        </ul>
+      </div>
+      <div class="network-block dip">
+        <h4>🌐 Diplomatic Circles</h4>
+        <ul class="network-list">
+          <li>Diplomatic Missions in Tanzania</li>
+          <li>Sri Lankan Business Delegations</li>
+          <li>Community Leaders</li>
+          <li>International Trade Representatives</li>
+          <li>Regional Investment Forums</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION / PILLARS -->
+<section class="vision-section" id="vision">
+  <div class="section-inner">
+    <div class="section-label">Strategic Vision 2026–2030</div>
+    <h2 class="section-title">Sri Lanka–Tanzania Economic & Strategic Partnership Plan</h2>
+    <p class="section-intro">Positioning Tanzania as Sri Lanka's gateway to East Africa — and Sri Lanka as Tanzania's preferred South Asian partner for trade, investment, education, and innovation.</p>
+    <div class="pillars-grid" id="pillarsGrid">
+      <div class="pillar-card active" onclick="showPillar(0)">
+        <div class="pillar-num">01</div>
+        <div class="pillar-name">Trade Expansion</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(1)">
+        <div class="pillar-num">02</div>
+        <div class="pillar-name">Investment Promotion</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(2)">
+        <div class="pillar-num">03</div>
+        <div class="pillar-name">Gems & Minerals</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(3)">
+        <div class="pillar-num">04</div>
+        <div class="pillar-name">Tourism & Culture</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(4)">
+        <div class="pillar-num">05</div>
+        <div class="pillar-name">Education & Skills</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(5)">
+        <div class="pillar-num">06</div>
+        <div class="pillar-name">Technology & Innovation</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(6)">
+        <div class="pillar-num">07</div>
+        <div class="pillar-name">Consular Services</div>
+      </div>
+      <div class="pillar-card" onclick="showPillar(7)">
+        <div class="pillar-num">08</div>
+        <div class="pillar-name">Government Relations</div>
+      </div>
+    </div>
+
+    <div id="pillarDetails">
+      <div class="pillar-detail active">
+        <h3>Trade Expansion</h3>
+        <div class="pillar-detail-obj">Objective: Increase bilateral trade by creating direct business linkages between Sri Lankan and Tanzanian enterprises.</div>
+        <p>Establish the Sri Lanka–Tanzania Business Council as a private-sector-led body, organizing two annual trade missions in both directions. Focus on Ceylon Tea (premium imports and blending partnerships), FMCG products, pharmaceuticals, and construction materials through Tanzanian distribution networks.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Sri Lanka–Tanzania Business Council</span>
+          <span class="pillar-tag">Annual Trade Missions (×2)</span>
+          <span class="pillar-tag">Ceylon Tea Distribution</span>
+          <span class="pillar-tag">FMCG Partnerships</span>
+          <span class="pillar-tag">Pharmaceutical Exports</span>
+          <span class="pillar-tag">Construction Materials</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Investment Promotion</h3>
+        <div class="pillar-detail-obj">Objective: Facilitate two-way investment flows between Sri Lanka and Tanzania across priority sectors.</div>
+        <p>Tanzanian agriculture, fisheries, renewable energy, and water infrastructure present immediate opportunities for Sri Lankan capital and expertise. Sri Lankan tourism, logistics, and manufacturing offer reciprocal entry points for Tanzanian investors looking towards South Asia.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Agriculture & Food Processing</span>
+          <span class="pillar-tag">Fisheries & Cold Chain</span>
+          <span class="pillar-tag">Renewable Energy</span>
+          <span class="pillar-tag">Water Infrastructure</span>
+          <span class="pillar-tag">Tourism Ventures</span>
+          <span class="pillar-tag">Logistics & Warehousing</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Gemstones & Minerals Cooperation</h3>
+        <div class="pillar-detail-obj">Objective: Strengthen the most natural commercial link between the two countries through cutting, certification, and trade cooperation.</div>
+        <p>Tanzania is globally recognized for Tanzanite, Spinel, Sapphire, and Garnet. Sri Lanka commands world-class expertise in gem cutting, certification, and jewelry manufacturing. The candidate's office within Tanzania's premier mineral trading complex creates an immediate platform for bilateral cooperation.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Tanzania–Sri Lanka Gem Hub</span>
+          <span class="pillar-tag">Annual Buyer-Seller Forums</span>
+          <span class="pillar-tag">Cutting & Polishing Partnerships</span>
+          <span class="pillar-tag">Certification Cooperation</span>
+          <span class="pillar-tag">Gem Trade Fairs</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Tourism & Cultural Exchange</h3>
+        <div class="pillar-detail-obj">Objective: Increase bilateral tourist arrivals by 25% within five years.</div>
+        <p>Promote Tanzania's world-class safari, Zanzibar, and Kilimanjaro offerings within Sri Lanka's outbound tourism market. Simultaneously build Sri Lanka's positioning in Tanzania around heritage, wellness, religious, and beach tourism experiences.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Zanzibar & Safari Promotion</span>
+          <span class="pillar-tag">Heritage Tourism — Sri Lanka</span>
+          <span class="pillar-tag">Wellness Tourism</span>
+          <span class="pillar-tag">25% Arrivals Growth Target</span>
+          <span class="pillar-tag">Business Tourism</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Education & Skills Development</h3>
+        <div class="pillar-detail-obj">Objective: Develop future leaders through institutional partnerships in education and vocational training.</div>
+        <p>Facilitate university exchange programs and research collaboration between Tanzanian and Sri Lankan institutions. Introduce structured programs in digital skills, AI literacy, cybersecurity, and entrepreneurship as core components of human capital development between both nations.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">University Exchange Programs</span>
+          <span class="pillar-tag">Research Collaboration</span>
+          <span class="pillar-tag">Digital Skills Training</span>
+          <span class="pillar-tag">AI & Cybersecurity Programs</span>
+          <span class="pillar-tag">Entrepreneurship Education</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Technology & Innovation</h3>
+        <div class="pillar-detail-obj">Objective: Position Tanzania as an emerging innovation market and bridge Sri Lankan tech expertise into East Africa.</div>
+        <p>Focus on government AI adoption, digital transformation of the public and private sectors, and connecting the startup ecosystems of both countries with GCC investor networks. Tanzania's growing digital economy presents a significant first-mover opportunity.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Government AI Adoption</span>
+          <span class="pillar-tag">SME Digitization</span>
+          <span class="pillar-tag">Startup Ecosystem Bridge</span>
+          <span class="pillar-tag">GCC Investor Connections</span>
+          <span class="pillar-tag">Public Sector Modernization</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Consular & Community Services</h3>
+        <div class="pillar-detail-obj">Objective: Create a highly responsive support mechanism for every Sri Lankan citizen in Tanzania.</div>
+        <p>Establish a dedicated Business Facilitation Desk for company formation, investor introductions, and market entry guidance. Develop an Emergency Response Network with a community database and rapid-response government coordination channels for citizens in need.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Business Facilitation Desk</span>
+          <span class="pillar-tag">Citizen Assistance Services</span>
+          <span class="pillar-tag">Emergency Response Network</span>
+          <span class="pillar-tag">Community Database</span>
+          <span class="pillar-tag">Student & Professional Support</span>
+        </div>
+      </div>
+      <div class="pillar-detail">
+        <h3>Strategic Government Relations</h3>
+        <div class="pillar-detail-obj">Objective: Strengthen institutional cooperation frameworks between both governments.</div>
+        <p>Facilitate discussions on bilateral trade cooperation and investment protection frameworks. Explore maritime cooperation opportunities given both countries' strategic Indian Ocean positioning — shipping, port collaboration, and logistics partnerships are natural starting points.</p>
+        <div class="pillar-items">
+          <span class="pillar-tag">Bilateral Trade Frameworks</span>
+          <span class="pillar-tag">Investment Protection</span>
+          <span class="pillar-tag">Maritime Cooperation</span>
+          <span class="pillar-tag">Agricultural Technology Exchange</span>
+          <span class="pillar-tag">Food Security Partnerships</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="section-inner">
+    <div class="section-label">Delivery Roadmap</div>
+    <h2 class="section-title">First 24 Months & Long-Term Targets</h2>
+    <div class="rule"></div>
+    <div class="timeline">
+      <div class="timeline-col yr0">
+        <div class="timeline-year">Year 1</div>
+        <div class="timeline-subtitle">Foundation & Activation</div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Establish Sri Lanka–Tanzania Business Network</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Create Investor & Trade Database</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Organize First Bilateral Business Forum</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Launch Sri Lanka Investment Showcase in Tanzania</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Facilitate 20+ business-to-business introductions</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Support 100+ Sri Lankan business visitors</div></div>
+      </div>
+      <div class="timeline-col yr1">
+        <div class="timeline-year">Year 2</div>
+        <div class="timeline-subtitle">Growth & Institutions</div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Lead official trade delegation to Sri Lanka</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Facilitate USD 5M+ in investment discussions</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Launch Tanzania–Sri Lanka Gem & Mineral Forum</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Sign 3+ institutional partnerships</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Launch education collaboration programs</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Publish inaugural bilateral trade & investment report</div></div>
+      </div>
+      <div class="timeline-col yr2">
+        <div class="timeline-year">By 2030</div>
+        <div class="timeline-subtitle">Landmark Outcomes</div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">USD 50M+ in facilitated trade opportunities</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">USD 20M+ in facilitated investments</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">5,000+ business visitors supported</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">10+ institutional partnerships established</div></div>
+        <div class="milestone"><div class="milestone-dot"></div><div class="milestone-text">Recognized Sri Lanka–Tanzania economic corridor</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXISTING ENDORSEMENTS (SAMPLE) -->
+<section class="received-section" id="endorsements">
+  <div class="section-inner">
+    <div class="section-label">Letters of Support</div>
+    <h2 class="section-title">Institutional Endorsements</h2>
+    <div class="rule"></div>
+    <div class="endorsements-grid" id="endorsementsDisplay">
+      <div class="endorse-card">
+        <div class="quote-mark">"</div>
+        <p class="endorse-text">His longstanding presence in Tanzania's business and government ecosystem, combined with his Sri Lankan heritage, makes him a natural bridge between both nations.</p>
+        <div class="endorse-author">[Endorser Name]</div>
+        <div class="endorse-role">[Designation] · [Organization]</div>
+      </div>
+      <div class="endorse-card">
+        <div class="quote-mark">"</div>
+        <p class="endorse-text">I have witnessed firsthand his commitment to facilitating trade and supporting Sri Lankan nationals. His integrity, accessibility, and professionalism set a high standard.</p>
+        <div class="endorse-author">[Endorser Name]</div>
+        <div class="endorse-role">[Designation] · [Organization]</div>
+      </div>
+      <div class="endorse-card">
+        <div class="quote-mark">"</div>
+        <p class="endorse-text">The family's two-decade presence in Tanzania and the volume of Sri Lankan citizens supported speaks for itself. This appointment would formalize an already active service.</p>
+        <div class="endorse-author">[Endorser Name]</div>
+        <div class="endorse-role">[Designation] · [Organization]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENDORSEMENT FORM -->
+<section class="endorsement-section" id="endorse">
+  <div class="section-inner">
+    <div class="section-label">Submit an Endorsement</div>
+    <h2 class="section-title">Formal Letters of Support</h2>
+    <div class="rule"></div>
+    <div class="endorsement-layout">
+      <div class="endorsement-info">
+        <h3>Why Your Endorsement Matters</h3>
+        <p>Formal endorsements from government officials, business leaders, diplomatic contacts, and community representatives strengthen this nomination by demonstrating the breadth of trust and respect Mr. Aabidh commands across institutions in Tanzania.</p>
+        <p>Each endorsement is submitted as a formal letter of support and may be included in the nomination dossier presented to the Ministry of Foreign Affairs of Sri Lanka.</p>
+        <p>Please complete the form with accuracy. Your signature will be captured digitally and a formatted endorsement letter will be generated for your review, download, and optional physical submission.</p>
+        <div class="endorsement-note">
+          <strong>Privacy Notice:</strong> Your information will be used solely for the purposes of this nomination. Endorsement letters are not published publicly without your explicit consent. All submissions are treated with full confidentiality.
+        </div>
+      </div>
+
+      <div class="endorse-form">
+        <div class="form-title">Endorsement Submission</div>
+        <div class="form-subtitle">Letter of Support — Official Nomination Dossier</div>
+        <div id="endorseFormBody">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Full Name *</label>
+              <input type="text" id="eName" placeholder="Your full name" required>
+            </div>
+            <div class="form-field">
+              <label>Designation / Title *</label>
+              <input type="text" id="eDesignation" placeholder="e.g. Director General">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Organisation / Institution *</label>
+            <input type="text" id="eOrg" placeholder="Your organisation">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Email Address *</label>
+              <input type="email" id="eEmail" placeholder="official@org.com">
+            </div>
+            <div class="form-field">
+              <label>Telephone</label>
+              <input type="tel" id="ePhone" placeholder="+255 ...">
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Years Acquainted with Mr. Aabidh *</label>
+            <select id="eYears">
+              <option value="">Select</option>
+              <option>Less than 1 year</option>
+              <option>1–2 years</option>
+              <option>3–5 years</option>
+              <option>6–10 years</option>
+              <option>More than 10 years</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Capacity in Which You Know Mr. Aabidh *</label>
+            <input type="text" id="eCapacity" placeholder="e.g. Business associate, Government liaison...">
+          </div>
+          <div class="form-field">
+            <label>Endorsement Statement *</label>
+            <textarea id="eStatement" placeholder="Share your formal endorsement — what qualities, experiences, or observations support his appointment as Honorary Consul..."></textarea>
+          </div>
+
+          <div class="signature-area">
+            <div class="sig-label">Your Signature</div>
+            <canvas id="sigCanvas"></canvas>
+            <div class="sig-controls">
+              <button class="sig-btn" onclick="clearSig()">Clear Signature</button>
+            </div>
+          </div>
+
+          <div class="form-consent">
+            <input type="checkbox" id="eConsent">
+            <label for="eConsent">I confirm this endorsement is genuine and submitted in my official capacity. I consent to its inclusion in the formal nomination dossier submitted to the Ministry of Foreign Affairs of Sri Lanka.</label>
+          </div>
+
+          <div class="form-field">
+            <label>Display publicly on this page (optional)</label>
+            <select id="ePublic">
+              <option value="no">Keep private (dossier use only)</option>
+              <option value="yes">Display anonymised quote publicly</option>
+            </select>
+          </div>
+
+          <button class="submit-btn" onclick="submitEndorsement()">Submit Endorsement Letter</button>
+        </div>
+        <div class="success-msg" id="successMsg">
+          <div class="check">✅</div>
+          <h4>Endorsement Received</h4>
+          <p>Thank you for your formal support. Your endorsement letter has been recorded and will be included in the nomination dossier.</p>
+          <br>
+          <button class="btn-primary" onclick="showLetterPreview()" style="display:inline-block;padding:12px 28px;">View Endorsement Letter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section" id="download">
+  <h2>Download the Complete Nomination Dossier</h2>
+  <p>The full proposal, letter of endorsement template, and strategic partnership plan are available for download and formal submission.</p>
+  <div class="download-btns">
+    <button class="btn-white" onclick="openLetterTemplate()">View Endorsement Template</button>
+    <button class="btn-outline-white" onclick="window.print()">Print Full Proposal</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-flags">🇱🇰 🤝 🇹🇿</div>
+  <p>Proposal for the Appointment of <strong>Mr. Aabidh</strong> as Honorary Consul of Sri Lanka in Tanzania</p>
+  <p style="margin-top:8px; font-size:0.72rem; opacity:0.6;">Democratic Socialist Republic of Sri Lanka · United Republic of Tanzania · 2026</p>
+</footer>
+
+<!-- LETTER PREVIEW MODAL -->
+<div class="modal-overlay" id="letterModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="letterhead">
+      <div class="letterhead-title">Official Letterhead</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--charcoal); margin-bottom:4px;">Letter of Endorsement</div>
+      <div style="font-size:0.78rem; color:var(--light-grey);">Honorary Consul Nomination — Sri Lanka in Tanzania</div>
+    </div>
+    <div class="letterhead-body" id="letterContent">
+      <!-- dynamically filled -->
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</div>
+
+<script>
+// ── PILLAR TABS ──
+function showPillar(idx) {
+  document.querySelectorAll('.pillar-card').forEach((c,i) => c.classList.toggle('active', i===idx));
+  document.querySelectorAll('.pillar-detail').forEach((d,i) => d.classList.toggle('active', i===idx));
+}
+
+// ── SIGNATURE PAD ──
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let isDrawing = false, lastX = 0, lastY = 0;
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width - 36;
+  canvas.height = 100;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPos(e) {
+  const r = canvas.getBoundingClientRect();
+  if (e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+canvas.addEventListener('mousedown', e => { isDrawing = true; const p = getPos(e); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('mousemove', e => {
+  if (!isDrawing) return;
+  const p = getPos(e);
+  ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y);
+  ctx.strokeStyle='#2A2520'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.stroke();
+  lastX=p.x; lastY=p.y;
+});
+canvas.addEventListener('mouseup', ()=>isDrawing=false);
+canvas.addEventListener('mouseleave', ()=>isDrawing=false);
+canvas.addEventListener('touchstart', e=>{ e.preventDefault(); isDrawing=true; const p=getPos(e); lastX=p.x; lastY=p.y; });
+canvas.addEventListener('touchmove', e=>{
+  e.preventDefault(); if(!isDrawing)return;
+  const p=getPos(e);
+  ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y);
+  ctx.strokeStyle='#2A2520'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.stroke();
+  lastX=p.x; lastY=p.y;
+});
+canvas.addEventListener('touchend',()=>isDrawing=false);
+
+function clearSig() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+
+// ── FORM SUBMIT ──
+let submittedData = {};
+function submitEndorsement() {
+  const name = document.getElementById('eName').value.trim();
+  const desg = document.getElementById('eDesignation').value.trim();
+  const org = document.getElementById('eOrg').value.trim();
+  const email = document.getElementById('eEmail').value.trim();
+  const years = document.getElementById('eYears').value;
+  const cap = document.getElementById('eCapacity').value.trim();
+  const stmt = document.getElementById('eStatement').value.trim();
+  const consent = document.getElementById('eConsent').checked;
+
+  if (!name||!desg||!org||!email||!years||!cap||!stmt) {
+    alert('Please complete all required fields before submitting.'); return;
+  }
+  if (!consent) { alert('Please confirm the consent declaration before submitting.'); return; }
+
+  submittedData = { name, desg, org, email, years, cap, stmt, date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) };
+
+  document.getElementById('endorseFormBody').style.display='none';
+  document.getElementById('successMsg').style.display='block';
+}
+
+function showLetterPreview() {
+  const d = submittedData;
+  document.getElementById('letterContent').innerHTML = `
+    <p>Date: <strong>${d.date}</strong></p><br>
+    <p>To Whom It May Concern,</p><br>
+    <p>I am pleased to provide this letter of endorsement in support of <strong>Mr. Aabidh</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p><br>
+    <p>I have known Mr. Aabidh for <strong>${d.years}</strong> in my capacity as <strong>${d.cap}</strong> and have had numerous opportunities to observe his professionalism, integrity, and commitment to serving both the business community and the broader public.</p><br>
+    <p>${d.stmt}</p><br>
+    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania.</p><br>
+    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p><br>
+    <p>Yours sincerely,</p><br>
+    <p><strong>${d.name}</strong><br>${d.desg}<br>${d.org}<br>${d.email}</p>
+  `;
+  document.getElementById('letterModal').classList.add('open');
+}
+
+function openLetterTemplate() {
+  document.getElementById('letterContent').innerHTML = `
+    <p>Date: <strong>____________</strong></p><br>
+    <p>To Whom It May Concern,</p><br>
+    <p>I am pleased to provide this letter of endorsement in support of <strong>Mr. Aabidh [Full Name]</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p><br>
+    <p>I have known Mr. Aabidh for approximately <strong>______</strong> years in my capacity as <strong>__________________________</strong> and have had numerous opportunities to observe his professionalism, integrity, leadership qualities, and commitment to serving both the business community and the broader public.</p><br>
+    <p>[Insert personal endorsement statement — describing observed qualities, specific experiences, and reasons for support]</p><br>
+    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania and supporting the interests of both nations.</p><br>
+    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p><br>
+    <p>Yours sincerely,</p><br>
+    <p>_________________________<br><br>Name: _______________<br>Designation: _______________<br>Organisation: _______________<br>Telephone: _______________<br>Email: _______________<br>Signature &amp; Official Stamp</p>
+  `;
+  document.getElementById('letterModal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('letterModal').classList.remove('open'); }
+document.getElementById('letterModal').addEventListener('click', e => { if(e.target===document.getElementById('letterModal')) closeModal(); });
+</script>
+</body>
+</html>
