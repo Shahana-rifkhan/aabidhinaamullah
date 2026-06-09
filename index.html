@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proposal for Honorary Consul of Sri Lanka in Tanzania — Aabidh</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Dancing+Script:wght@600&family=Great+Vibes&family=Pinyon+Script&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Sri Lanka: lion gold, deep maroon, saffron */
@@ -623,49 +623,321 @@ section { padding: 72px 5%; }
 .form-field textarea { min-height: 100px; resize: vertical; }
 .form-field select { cursor: pointer; }
 
-.signature-area {
-  border: 1.5px dashed var(--border);
-  border-radius: 3px;
+/* ── E-SIGNATURE SYSTEM ── */
+.esig-wrapper {
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
   background: var(--cream);
-  padding: 18px;
-  margin-bottom: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
 }
-.sig-label {
+.esig-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--border);
+}
+.esig-header-label {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--mid-grey);
-  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
+.esig-header-label::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--tz-green);
+}
+.esig-tabs {
+  display: flex;
+  gap: 4px;
+}
+.esig-tab {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--light-grey);
+  transition: all 0.2s;
+  font-family: 'Jost', sans-serif;
+}
+.esig-tab.active {
+  background: var(--sl-maroon);
+  color: #fff;
+  border-color: var(--sl-maroon);
+}
+.esig-panel { display: none; padding: 16px; }
+.esig-panel.active { display: block; }
+
+/* Draw panel */
 #sigCanvas {
   width: 100%;
-  height: 100px;
-  border: 1px solid var(--border);
-  border-radius: 2px;
+  height: 120px;
+  border: 1.5px dashed var(--border);
+  border-radius: 4px;
   background: #fff;
   cursor: crosshair;
   display: block;
+  touch-action: none;
 }
-.sig-controls {
+#sigCanvas.has-sig { border-color: var(--tz-green); border-style: solid; }
+.sig-hint {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--light-grey);
+  margin-top: 6px;
+  pointer-events: none;
+}
+
+/* Type panel */
+.type-sig-input {
+  font-size: 1.1rem;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #fff;
+  width: 100%;
+  font-family: 'Jost', sans-serif;
+  color: var(--charcoal);
+  outline: none;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+.type-sig-input:focus { border-color: var(--sl-maroon); box-shadow: 0 0 0 3px rgba(139,26,43,0.07); }
+.sig-font-options {
   display: flex;
   gap: 10px;
-  margin-top: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.sig-font-btn {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--charcoal);
+  font-size: 1.1rem;
+  transition: all 0.2s;
+}
+.sig-font-btn.active { border-color: var(--sl-maroon); background: rgba(139,26,43,0.05); }
+.sig-preview-typed {
+  background: #fff;
+  border: 1.5px dashed var(--border);
+  border-radius: 4px;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  font-size: 2rem;
+  color: #1a1a1a;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+/* Controls row */
+.esig-controls {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--warm-white);
+  border-top: 1px solid var(--border);
+  align-items: center;
 }
 .sig-btn {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 14px;
-  border-radius: 2px;
+  border-radius: 3px;
   cursor: pointer;
   border: 1px solid var(--border);
-  background: var(--warm-white);
+  background: transparent;
   color: var(--mid-grey);
   transition: all 0.2s;
+  font-family: 'Jost', sans-serif;
 }
 .sig-btn:hover { border-color: var(--sl-maroon); color: var(--sl-maroon); }
+.sig-status {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--light-grey);
+  font-style: italic;
+}
+.sig-status.signed { color: var(--tz-green); font-weight: 600; font-style: normal; }
+
+/* Certificate modal */
+.cert-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(42,37,32,0.75);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.cert-modal-overlay.open { display: flex; }
+.cert-box {
+  background: #fff;
+  border-radius: 4px;
+  max-width: 700px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+}
+.cert-close {
+  position: absolute;
+  top: 14px; right: 18px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--light-grey);
+  background: none; border: none;
+  z-index: 10;
+}
+.cert-document {
+  padding: 48px 52px;
+  font-family: 'Jost', sans-serif;
+  color: #1a1a1a;
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+.cert-top-band {
+  height: 4px;
+  background: linear-gradient(to right, var(--sl-maroon), var(--sl-gold), var(--tz-green), var(--tz-amber));
+  margin-bottom: 32px;
+}
+.cert-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.cert-logo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sl-maroon);
+  letter-spacing: 0.03em;
+}
+.cert-logo-sub { font-size: 0.72rem; color: #999; letter-spacing: 0.06em; }
+.cert-ref {
+  font-size: 0.7rem;
+  color: #aaa;
+  font-family: monospace;
+  text-align: right;
+}
+.cert-body { margin-bottom: 28px; }
+.cert-body p { margin-bottom: 14px; }
+.cert-body strong { color: #1a1a1a; }
+.cert-sig-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+.cert-sig-block { flex: 1; }
+.cert-sig-img {
+  height: 70px;
+  margin-bottom: 6px;
+  display: block;
+}
+.cert-sig-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.cert-sig-role { font-size: 0.78rem; color: #777; }
+.cert-stamp {
+  width: 90px; height: 90px;
+  border: 2.5px solid var(--sl-maroon);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--sl-maroon);
+  text-align: center;
+  flex-shrink: 0;
+  padding: 8px;
+}
+.cert-stamp-text {
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.cert-bottom-band {
+  height: 4px;
+  background: linear-gradient(to right, var(--sl-maroon), var(--sl-gold), var(--tz-green), var(--tz-amber));
+  margin-top: 32px;
+}
+.cert-verification {
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+  padding: 14px 52px;
+  font-size: 0.7rem;
+  color: #aaa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cert-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 52px 24px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+.cert-print-btn {
+  background: var(--sl-maroon);
+  color: #fff;
+  border: none;
+  padding: 11px 28px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.cert-copy-btn {
+  background: transparent;
+  color: var(--mid-grey);
+  border: 1px solid var(--border);
+  padding: 11px 24px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cert-copy-btn:hover { border-color: var(--tz-green); color: var(--tz-green); }
 
 .form-consent {
   display: flex;
@@ -1343,11 +1615,40 @@ footer strong { color: rgba(255,255,255,0.9); }
             <textarea id="eStatement" placeholder="Share your formal endorsement — what qualities, experiences, or observations support his appointment as Honorary Consul..."></textarea>
           </div>
 
-          <div class="signature-area">
-            <div class="sig-label">Your Signature</div>
-            <canvas id="sigCanvas"></canvas>
-            <div class="sig-controls">
-              <button class="sig-btn" onclick="clearSig()">Clear Signature</button>
+          <!-- ── E-SIGNATURE WIDGET ── -->
+          <div class="esig-wrapper">
+            <div class="esig-header">
+              <div class="esig-header-label">Electronic Signature</div>
+              <div class="esig-tabs">
+                <button class="esig-tab active" onclick="switchSigTab('draw',this)">Draw</button>
+                <button class="esig-tab" onclick="switchSigTab('type',this)">Type</button>
+              </div>
+            </div>
+
+            <!-- Draw panel -->
+            <div class="esig-panel active" id="sigPanelDraw">
+              <canvas id="sigCanvas"></canvas>
+              <div class="sig-hint" id="drawHint">Draw your signature above using mouse or finger</div>
+            </div>
+
+            <!-- Type panel -->
+            <div class="esig-panel" id="sigPanelType">
+              <input class="type-sig-input" id="typedSigInput" placeholder="Type your full name to generate signature" oninput="updateTypedSig()">
+              <div class="sig-font-options" id="fontOptions">
+                <button class="sig-font-btn active" data-font="'Dancing Script', cursive" onclick="selectFont(this)">Aa</button>
+                <button class="sig-font-btn" data-font="'Pinyon Script', cursive" onclick="selectFont(this)" style="font-family:'Pinyon Script',cursive">Aa</button>
+                <button class="sig-font-btn" data-font="'Great Vibes', cursive" onclick="selectFont(this)" style="font-family:'Great Vibes',cursive">Aa</button>
+                <button class="sig-font-btn" data-font="'Pacifico', cursive" onclick="selectFont(this)" style="font-family:'Pacifico',cursive">Aa</button>
+              </div>
+              <div class="sig-preview-typed" id="typedSigPreview" style="font-family:'Dancing Script',cursive">
+                <span style="color:#ccc; font-size:0.9rem; font-family:'Jost',sans-serif;">Your signature will appear here</span>
+              </div>
+            </div>
+
+            <div class="esig-controls">
+              <button class="sig-btn" onclick="clearSig()">Clear</button>
+              <button class="sig-btn" onclick="previewSig()">Preview</button>
+              <span class="sig-status" id="sigStatus">Awaiting signature</span>
             </div>
           </div>
 
@@ -1394,6 +1695,46 @@ footer strong { color: rgba(255,255,255,0.9); }
   <p style="margin-top:8px; font-size:0.72rem; opacity:0.6;">Democratic Socialist Republic of Sri Lanka · United Republic of Tanzania · 2026</p>
 </footer>
 
+<!-- CERTIFICATE MODAL -->
+<div class="cert-modal-overlay" id="certModal">
+  <div class="cert-box">
+    <button class="cert-close" onclick="closeCert()">✕</button>
+    <div class="cert-top-band"></div>
+    <div class="cert-document">
+      <div class="cert-logo-row">
+        <div>
+          <div class="cert-logo-title">🇱🇰 Honorary Consul Nomination · Sri Lanka in Tanzania 🇹🇿</div>
+          <div class="cert-logo-sub">Democratic Socialist Republic of Sri Lanka · United Republic of Tanzania</div>
+        </div>
+        <div class="cert-ref" id="certRef"></div>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; margin-bottom:6px; color:#1a1a1a;">Letter of Endorsement</div>
+      <div style="font-size:0.75rem; color:#aaa; margin-bottom:24px;" id="certDate"></div>
+      <div class="cert-body" id="certBody"></div>
+      <div class="cert-sig-section">
+        <div class="cert-sig-block">
+          <img class="cert-sig-img" id="certSigImg" src="" alt="Signature">
+          <div class="cert-sig-name" id="certSigName"></div>
+          <div class="cert-sig-role" id="certSigRole"></div>
+        </div>
+        <div class="cert-stamp">
+          <div style="font-size:1.1rem; margin-bottom:2px;">🇱🇰</div>
+          <div class="cert-stamp-text">Endorsement<br>Recorded<br>2026</div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-bottom-band"></div>
+    <div class="cert-verification">
+      <span id="certVerifyText"></span>
+      <span>Electronically signed via honconsulaabidh.lk</span>
+    </div>
+    <div class="cert-actions">
+      <button class="cert-print-btn" onclick="printCert()">Download / Print PDF</button>
+      <button class="cert-copy-btn" id="copyRefBtn" onclick="copyRef()">Copy Reference</button>
+    </div>
+  </div>
+</div>
+
 <!-- LETTER PREVIEW MODAL -->
 <div class="modal-overlay" id="letterModal">
   <div class="modal-box">
@@ -1403,9 +1744,7 @@ footer strong { color: rgba(255,255,255,0.9); }
       <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:600; color:var(--charcoal); margin-bottom:4px;">Letter of Endorsement</div>
       <div style="font-size:0.78rem; color:var(--light-grey);">Honorary Consul Nomination — Sri Lanka in Tanzania</div>
     </div>
-    <div class="letterhead-body" id="letterContent">
-      <!-- dynamically filled -->
-    </div>
+    <div class="letterhead-body" id="letterContent"></div>
     <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
   </div>
 </div>
@@ -1417,48 +1756,155 @@ function showPillar(idx) {
   document.querySelectorAll('.pillar-detail').forEach((d,i) => d.classList.toggle('active', i===idx));
 }
 
-// ── SIGNATURE PAD ──
+// ── E-SIGNATURE SYSTEM ──
+let currentSigMode = 'draw';
+let selectedFont = "'Dancing Script', cursive";
+let isDrawing = false, lastX = 0, lastY = 0;
+let hasDrawnSig = false;
+
 const canvas = document.getElementById('sigCanvas');
 const ctx = canvas.getContext('2d');
-let isDrawing = false, lastX = 0, lastY = 0;
 
 function resizeCanvas() {
+  const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width - 36;
-  canvas.height = 100;
+  canvas.width = Math.floor(rect.width - 32);
+  canvas.height = 120;
+  if (hasDrawnSig) ctx.putImageData(imgData, 0, 0);
 }
 resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', () => { if (currentSigMode === 'draw') resizeCanvas(); });
 
 function getPos(e) {
   const r = canvas.getBoundingClientRect();
-  if (e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
-  return { x: e.clientX - r.left, y: e.clientY - r.top };
+  const scaleX = canvas.width / r.width;
+  const scaleY = canvas.height / r.height;
+  if (e.touches) return { x: (e.touches[0].clientX - r.left) * scaleX, y: (e.touches[0].clientY - r.top) * scaleY };
+  return { x: (e.clientX - r.left) * scaleX, y: (e.clientY - r.top) * scaleY };
 }
 canvas.addEventListener('mousedown', e => { isDrawing = true; const p = getPos(e); lastX=p.x; lastY=p.y; });
 canvas.addEventListener('mousemove', e => {
   if (!isDrawing) return;
   const p = getPos(e);
   ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y);
-  ctx.strokeStyle='#2A2520'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.stroke();
+  ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
   lastX=p.x; lastY=p.y;
+  hasDrawnSig = true;
+  canvas.classList.add('has-sig');
+  document.getElementById('drawHint').style.display = 'none';
+  document.getElementById('sigStatus').textContent = 'Signature captured';
+  document.getElementById('sigStatus').className = 'sig-status signed';
 });
-canvas.addEventListener('mouseup', ()=>isDrawing=false);
-canvas.addEventListener('mouseleave', ()=>isDrawing=false);
-canvas.addEventListener('touchstart', e=>{ e.preventDefault(); isDrawing=true; const p=getPos(e); lastX=p.x; lastY=p.y; });
-canvas.addEventListener('touchmove', e=>{
-  e.preventDefault(); if(!isDrawing)return;
+canvas.addEventListener('mouseup', () => isDrawing = false);
+canvas.addEventListener('mouseleave', () => isDrawing = false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); isDrawing=true; const p=getPos(e); lastX=p.x; lastY=p.y; }, {passive:false});
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault(); if(!isDrawing) return;
   const p=getPos(e);
   ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y);
-  ctx.strokeStyle='#2A2520'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.stroke();
+  ctx.strokeStyle='#1a1a1a'; ctx.lineWidth=1.8; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
   lastX=p.x; lastY=p.y;
-});
-canvas.addEventListener('touchend',()=>isDrawing=false);
+  hasDrawnSig = true;
+  canvas.classList.add('has-sig');
+  document.getElementById('drawHint').style.display = 'none';
+  document.getElementById('sigStatus').textContent = 'Signature captured';
+  document.getElementById('sigStatus').className = 'sig-status signed';
+}, {passive:false});
+canvas.addEventListener('touchend', () => isDrawing = false);
 
-function clearSig() { ctx.clearRect(0,0,canvas.width,canvas.height); }
+function switchSigTab(mode, btn) {
+  currentSigMode = mode;
+  document.querySelectorAll('.esig-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sigPanelDraw').classList.toggle('active', mode==='draw');
+  document.getElementById('sigPanelType').classList.toggle('active', mode==='type');
+  updateSigStatus();
+}
+
+function updateTypedSig() {
+  const val = document.getElementById('typedSigInput').value;
+  const preview = document.getElementById('typedSigPreview');
+  if (val.trim()) {
+    preview.innerHTML = `<span style="font-family:${selectedFont}; font-size:2.2rem; color:#1a1a1a;">${val}</span>`;
+    document.getElementById('sigStatus').textContent = 'Signature ready';
+    document.getElementById('sigStatus').className = 'sig-status signed';
+  } else {
+    preview.innerHTML = `<span style="color:#ccc; font-size:0.9rem; font-family:'Jost',sans-serif;">Your signature will appear here</span>`;
+    document.getElementById('sigStatus').textContent = 'Awaiting signature';
+    document.getElementById('sigStatus').className = 'sig-status';
+  }
+}
+
+function selectFont(btn) {
+  document.querySelectorAll('.sig-font-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedFont = btn.dataset.font;
+  updateTypedSig();
+}
+
+function updateSigStatus() {
+  const hasTyped = document.getElementById('typedSigInput').value.trim();
+  if ((currentSigMode === 'draw' && hasDrawnSig) || (currentSigMode === 'type' && hasTyped)) {
+    document.getElementById('sigStatus').textContent = 'Signature ready';
+    document.getElementById('sigStatus').className = 'sig-status signed';
+  } else {
+    document.getElementById('sigStatus').textContent = 'Awaiting signature';
+    document.getElementById('sigStatus').className = 'sig-status';
+  }
+}
+
+function clearSig() {
+  if (currentSigMode === 'draw') {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasDrawnSig = false;
+    canvas.classList.remove('has-sig');
+    document.getElementById('drawHint').style.display = 'block';
+  } else {
+    document.getElementById('typedSigInput').value = '';
+    document.getElementById('typedSigPreview').innerHTML = `<span style="color:#ccc; font-size:0.9rem; font-family:'Jost',sans-serif;">Your signature will appear here</span>`;
+  }
+  document.getElementById('sigStatus').textContent = 'Awaiting signature';
+  document.getElementById('sigStatus').className = 'sig-status';
+}
+
+function getSigDataURL() {
+  if (currentSigMode === 'draw') {
+    return hasDrawnSig ? canvas.toDataURL('image/png') : null;
+  } else {
+    const val = document.getElementById('typedSigInput').value.trim();
+    if (!val) return null;
+    // render typed sig to offscreen canvas
+    const oc = document.createElement('canvas');
+    oc.width = 400; oc.height = 80;
+    const oc2 = oc.getContext('2d');
+    oc2.clearRect(0,0,400,80);
+    oc2.font = `52px ${selectedFont}`;
+    oc2.fillStyle = '#1a1a1a';
+    oc2.textBaseline = 'middle';
+    oc2.fillText(val, 12, 42);
+    return oc.toDataURL('image/png');
+  }
+}
+
+function previewSig() {
+  const img = getSigDataURL();
+  if (!img) { alert('Please draw or type your signature first.'); return; }
+  const w = window.open('', '_blank', 'width=500,height=250');
+  w.document.write(`<body style="margin:0;background:#fff;display:flex;align-items:center;justify-content:center;height:100vh;"><img src="${img}" style="max-width:90%;border:1px solid #eee;padding:16px;"></body>`);
+}
+
+// ── REFERENCE NUMBER ──
+function genRef() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r = 'SLT-END-';
+  for (let i=0; i<8; i++) r += chars[Math.floor(Math.random()*chars.length)];
+  return r;
+}
 
 // ── FORM SUBMIT ──
 let submittedData = {};
+let certRef = '';
+
 function submitEndorsement() {
   const name = document.getElementById('eName').value.trim();
   const desg = document.getElementById('eDesignation').value.trim();
@@ -1468,43 +1914,130 @@ function submitEndorsement() {
   const cap = document.getElementById('eCapacity').value.trim();
   const stmt = document.getElementById('eStatement').value.trim();
   const consent = document.getElementById('eConsent').checked;
+  const sigImg = getSigDataURL();
 
   if (!name||!desg||!org||!email||!years||!cap||!stmt) {
     alert('Please complete all required fields before submitting.'); return;
   }
   if (!consent) { alert('Please confirm the consent declaration before submitting.'); return; }
+  if (!sigImg) { alert('Please provide your electronic signature before submitting.'); return; }
 
-  submittedData = { name, desg, org, email, years, cap, stmt, date: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) };
+  certRef = genRef();
+  const now = new Date();
+  submittedData = {
+    name, desg, org, email, years, cap, stmt, sigImg,
+    date: now.toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}),
+    time: now.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}),
+    ref: certRef,
+    ts: now.toISOString()
+  };
 
   document.getElementById('endorseFormBody').style.display='none';
   document.getElementById('successMsg').style.display='block';
 }
 
 function showLetterPreview() {
-  const d = submittedData;
-  document.getElementById('letterContent').innerHTML = `
-    <p>Date: <strong>${d.date}</strong></p><br>
-    <p>To Whom It May Concern,</p><br>
-    <p>I am pleased to provide this letter of endorsement in support of <strong>Mr. Aabidh</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p><br>
-    <p>I have known Mr. Aabidh for <strong>${d.years}</strong> in my capacity as <strong>${d.cap}</strong> and have had numerous opportunities to observe his professionalism, integrity, and commitment to serving both the business community and the broader public.</p><br>
-    <p>${d.stmt}</p><br>
-    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania.</p><br>
-    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p><br>
-    <p>Yours sincerely,</p><br>
-    <p><strong>${d.name}</strong><br>${d.desg}<br>${d.org}<br>${d.email}</p>
-  `;
-  document.getElementById('letterModal').classList.add('open');
+  buildCertificate();
+  document.getElementById('certModal').classList.add('open');
 }
 
+function buildCertificate() {
+  const d = submittedData;
+  document.getElementById('certRef').innerHTML = `Ref: <strong>${d.ref}</strong>`;
+  document.getElementById('certDate').textContent = `${d.date} · ${d.time}`;
+  document.getElementById('certBody').innerHTML = `
+    <p>To Whom It May Concern,</p>
+    <p>I am pleased to provide this formal letter of endorsement in support of <strong>Mr. Aabidh</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p>
+    <p>I have known Mr. Aabidh for <strong>${d.years}</strong> in my capacity as <strong>${d.cap}</strong> and have had numerous opportunities to observe his professionalism, integrity, and commitment to serving both the business community and the broader public.</p>
+    <p>${d.stmt}</p>
+    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania.</p>
+    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p>
+    <p style="margin-top:8px;">Yours sincerely,</p>
+  `;
+  document.getElementById('certSigImg').src = d.sigImg;
+  document.getElementById('certSigName').textContent = d.name;
+  document.getElementById('certSigRole').textContent = `${d.desg} · ${d.org}`;
+  document.getElementById('certVerifyText').textContent = `Ref: ${d.ref} · Signed: ${d.ts} · ${d.email}`;
+}
+
+function closeCert() { document.getElementById('certModal').classList.remove('open'); }
+document.getElementById('certModal').addEventListener('click', e => { if(e.target===document.getElementById('certModal')) closeCert(); });
+
+function printCert() {
+  const d = submittedData;
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Endorsement Letter — ${d.ref}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Jost:wght@400;600&family=Dancing+Script:wght@600&family=Great+Vibes&family=Pinyon+Script&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Jost',sans-serif;color:#1a1a1a;margin:0;padding:0;}
+    .page{max-width:700px;margin:0 auto;padding:52px;}
+    .band{height:4px;background:linear-gradient(to right,#8B1A2B,#D4A017,#1A6B3C,#C8841A);margin-bottom:36px;}
+    .band-bottom{height:4px;background:linear-gradient(to right,#8B1A2B,#D4A017,#1A6B3C,#C8841A);margin-top:36px;}
+    .logo-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #e5e5e5;}
+    .logo-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:#8B1A2B;}
+    .logo-sub{font-size:0.7rem;color:#aaa;letter-spacing:0.05em;}
+    .ref{font-family:monospace;font-size:0.7rem;color:#aaa;text-align:right;}
+    h1{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:6px;}
+    .meta{font-size:0.75rem;color:#aaa;margin-bottom:28px;}
+    p{margin-bottom:14px;font-size:0.9rem;line-height:1.8;}
+    .sig-section{margin-top:40px;padding-top:24px;border-top:1px solid #e5e5e5;display:flex;align-items:flex-end;gap:40px;}
+    .sig-img{height:70px;display:block;margin-bottom:6px;}
+    .sig-name{font-weight:700;font-size:0.9rem;}
+    .sig-role{font-size:0.78rem;color:#777;}
+    .stamp{width:90px;height:90px;border:2.5px solid #8B1A2B;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#8B1A2B;text-align:center;padding:8px;flex-shrink:0;}
+    .stamp-text{font-size:0.5rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;line-height:1.4;}
+    .verify{font-size:0.65rem;color:#bbb;margin-top:8px;border-top:1px solid #f0f0f0;padding-top:12px;}
+    @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+  </style></head><body>
+  <div class="band"></div>
+  <div class="page">
+    <div class="logo-row">
+      <div><div class="logo-title">🇱🇰 Honorary Consul Nomination · Sri Lanka in Tanzania 🇹🇿</div>
+      <div class="logo-sub">Democratic Socialist Republic of Sri Lanka · United Republic of Tanzania</div></div>
+      <div class="ref">Ref: <strong>${d.ref}</strong></div>
+    </div>
+    <h1>Letter of Endorsement</h1>
+    <div class="meta">${d.date} · ${d.time}</div>
+    <p>To Whom It May Concern,</p>
+    <p>I am pleased to provide this formal letter of endorsement in support of <strong>Mr. Aabidh</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p>
+    <p>I have known Mr. Aabidh for <strong>${d.years}</strong> in my capacity as <strong>${d.cap}</strong> and have had numerous opportunities to observe his professionalism, integrity, and commitment to serving both the business community and the broader public.</p>
+    <p>${d.stmt}</p>
+    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania.</p>
+    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p>
+    <p>Yours sincerely,</p>
+    <div class="sig-section">
+      <div>
+        <img class="sig-img" src="${d.sigImg}" alt="Signature">
+        <div class="sig-name">${d.name}</div>
+        <div class="sig-role">${d.desg} · ${d.org}</div>
+        <div class="verify">Ref: ${d.ref} · ${d.ts} · ${d.email}</div>
+      </div>
+      <div class="stamp"><div style="font-size:1.1rem;margin-bottom:2px;">🇱🇰</div><div class="stamp-text">Endorsement<br>Recorded<br>2026</div></div>
+    </div>
+  </div>
+  <div class="band-bottom"></div>
+  <script>window.onload=()=>window.print();<\/script>
+  </body></html>`);
+  win.document.close();
+}
+
+function copyRef() {
+  navigator.clipboard.writeText(submittedData.ref || '').then(() => {
+    document.getElementById('copyRefBtn').textContent = 'Copied!';
+    setTimeout(() => document.getElementById('copyRefBtn').textContent = 'Copy Reference', 2000);
+  });
+}
+
+// ── TEMPLATE MODAL ──
 function openLetterTemplate() {
   document.getElementById('letterContent').innerHTML = `
     <p>Date: <strong>____________</strong></p><br>
     <p>To Whom It May Concern,</p><br>
     <p>I am pleased to provide this letter of endorsement in support of <strong>Mr. Aabidh [Full Name]</strong> for consideration for the position of <strong>Honorary Consul of the Democratic Socialist Republic of Sri Lanka</strong> in the United Republic of Tanzania.</p><br>
     <p>I have known Mr. Aabidh for approximately <strong>______</strong> years in my capacity as <strong>__________________________</strong> and have had numerous opportunities to observe his professionalism, integrity, leadership qualities, and commitment to serving both the business community and the broader public.</p><br>
-    <p>[Insert personal endorsement statement — describing observed qualities, specific experiences, and reasons for support]</p><br>
-    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul. His appointment would undoubtedly contribute positively towards strengthening bilateral relations between Sri Lanka and Tanzania and supporting the interests of both nations.</p><br>
-    <p>I therefore offer my full endorsement and support for his candidacy and would be pleased to provide any further information if required.</p><br>
+    <p>[Insert personal endorsement statement]</p><br>
+    <p>I firmly believe that Mr. Aabidh possesses the personal qualities, local knowledge, business acumen, and community standing necessary to serve effectively as Honorary Consul.</p><br>
+    <p>I therefore offer my full endorsement and support for his candidacy.</p><br>
     <p>Yours sincerely,</p><br>
     <p>_________________________<br><br>Name: _______________<br>Designation: _______________<br>Organisation: _______________<br>Telephone: _______________<br>Email: _______________<br>Signature &amp; Official Stamp</p>
   `;
